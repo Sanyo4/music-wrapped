@@ -10,6 +10,8 @@ Run once, outside the repo's build. `~/Music` is only read, never written.
 2. `scripts/lookup_mb.py` looks up each artist's origin on MusicBrainz (1 request per second, generic user agent) and caches it in `data/mb_cache.json`.
 3. `scripts/build_data.py` merges them into `src/data/collection.json`. `scripts/build-map.mjs` projects the world map into `src/data/map.json`.
 
+`src/data/spotify.json` maps an album id to its Spotify album id. It holds 213 of 297 albums, found by catalog search on album and artist name and then checked by name. Any album without an entry gets a Spotify search link instead. No listening data is used.
+
 ## Run
 
 ```

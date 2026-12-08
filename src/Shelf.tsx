@@ -1,6 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { albums, artists, countryName, decadeOf, fmtDur, fmtRate, isHiRes, worldMap, type Album } from './data'
 import { Cover, flag } from './util'
+import spotifyIds from './data/spotify.json'
+
+const spotifyUrl = (a: Album) => {
+  const id = (spotifyIds as Record<string, string>)[a.id]
+  return id ? `https://open.spotify.com/album/${id}` : `https://open.spotify.com/search/${encodeURIComponent(`${a.artist} ${a.album}`)}/albums`
+}
 
 type View = 'albums' | 'artists'
 const PAGE = 60
@@ -137,6 +143,7 @@ export default function Shelf() {
                 {open.label && <li>{open.label}</li>}
               </ul>
               <p className={`fmt ${isHiRes(open) ? 'hi' : ''}`}>{fmtFormat(open)}</p>
+              <a className="gel spotify" href={spotifyUrl(open)} target="_blank" rel="noopener noreferrer">Open in Spotify <span aria-hidden>↗</span></a>
               {others.length > 0 && (
                 <div className="more">
                   {others.slice(0, 6).map(o => (
