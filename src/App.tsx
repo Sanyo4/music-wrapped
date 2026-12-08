@@ -46,7 +46,7 @@ function Hero() {
     <Card id="start" label="Music Wrapped" className="hero">
       <div className="panel hero-panel">
         <h1>Music <span>Wrapped</span></h1>
-        <p className="lede">{stats.albums} albums from {stats.artists} artists, kept as lossless files on a home setup.</p>
+        <p className="lede">A home music library, kept lossless.</p>
         <a className="gel" href="#numbers">
           Start
           <svg className={moved ? '' : 'bob'} width="18" height="18" viewBox="0 0 18 18" aria-hidden><path d="M4 7l5 5 5-5" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
