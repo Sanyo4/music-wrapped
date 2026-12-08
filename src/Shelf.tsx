@@ -5,7 +5,7 @@ import spotifyIds from './data/spotify.json'
 
 const spotifyUrl = (a: Album) => {
   const id = (spotifyIds as Record<string, string>)[a.id]
-  return id ? `https://open.spotify.com/album/${id}` : `https://open.spotify.com/search/${encodeURIComponent(`${a.artist} ${a.album}`)}/albums`
+  return id ? `https://open.spotify.com/album/${id}` : `https://open.spotify.com/search/${encodeURIComponent(`${a.artist} ${a.album}`)}`
 }
 
 type View = 'albums' | 'artists'
