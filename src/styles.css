@@ -6,7 +6,7 @@
   --sky: #5cc3ff;
   --ocean: #0f7fd6;
   --leaf: #6fd34a;
-  --leaf-d: #17803a;
+  --leaf-d: #0f6b30;
   --glass: rgba(255, 255, 255, 0.9);
   --glass-2: rgba(232, 248, 255, 0.86);
   --r: 28px;
@@ -75,7 +75,7 @@ h2 { font-size: clamp(26px, 6.4vw, 38px); font-weight: 900; letter-spacing: -0.0
 .hero { overflow: hidden; }
 .hero-panel { text-align: center; padding: 44px 24px 34px; }
 h1 { font-size: clamp(54px, 15vw, 104px); line-height: 0.92; font-weight: 900; letter-spacing: -0.02em; color: var(--navy); }
-h1 span { display: block; background: linear-gradient(180deg, #0b5fae, #0a8fb5 85%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+h1 span { display: block; background: linear-gradient(180deg, #0b5fae, #0a80a8 85%); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .lede { margin: 18px auto 26px; max-width: 24ch; font-size: 19px; font-weight: 600; color: var(--navy-2); }
 .hills { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 22vh; min-height: 120px; z-index: 0; pointer-events: none; }
 .hero .panel { z-index: 1; margin-bottom: 8vh; }
@@ -151,7 +151,7 @@ h1 span { display: block; background: linear-gradient(180deg, #0b5fae, #0a8fb5 8
 .fact span { font-size: 14px; color: var(--navy-2); font-weight: 600; }
 
 /* ---- twin ---- */
-.twin { font-size: clamp(36px, 10vw, 60px); line-height: 1; font-weight: 900; margin-bottom: 20px; background: linear-gradient(180deg, #0b5fae, #0aa08a); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.twin { font-size: clamp(36px, 10vw, 60px); line-height: 1; font-weight: 900; margin-bottom: 20px; background: linear-gradient(180deg, #0b5fae, #077c6b); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .meters { display: grid; gap: 12px; }
 .meter { display: grid; grid-template-columns: 70px 1fr 36px; align-items: center; gap: 10px; font-weight: 800; }
 .meter > div { height: 18px; border-radius: 10px; background: rgba(0, 90, 150, 0.18); box-shadow: inset 0 2px 4px rgba(0, 60, 110, 0.35); overflow: hidden; }
