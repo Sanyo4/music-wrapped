@@ -3,7 +3,7 @@ const url = process.argv[2]
 const b = await puppeteer.launch({ executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', headless: 'new' })
 const p = await b.newPage(); await p.setViewport({ width: 390, height: 844, isMobile: true, hasTouch: true })
 await p.goto(url, { waitUntil: 'networkidle0' })
-for (const q of ['take care', 'i burn']) {
+for (const q of ['take care', 'whiplash']) {
   await p.goto(url, { waitUntil: 'networkidle0' })
   await p.evaluate(() => document.getElementById('shelf').scrollIntoView())
   await p.click('input[type=search]', { clickCount: 3 }); await p.keyboard.press('Backspace'); await p.type('input[type=search]', q)

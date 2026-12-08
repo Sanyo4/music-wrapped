@@ -2,10 +2,15 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { albums, artists, countryName, decadeOf, fmtDur, fmtRate, isHiRes, worldMap, type Album } from './data'
 import { Cover, flag } from './util'
 import spotifyIds from './data/spotify.json'
+import spotifyArtists from './data/spotify-artists.json'
 
-const spotifyUrl = (a: Album) => {
-  const id = (spotifyIds as Record<string, string>)[a.id]
-  return id ? `https://open.spotify.com/album/${id}` : `https://open.spotify.com/search/${encodeURIComponent(`${a.artist} ${a.album}`)}`
+// Exact album when known, else the artist's page (Spotify's mobile site drops search terms from links), else a search.
+const spotifyLink = (a: Album) => {
+  const album = (spotifyIds as Record<string, string>)[a.id]
+  if (album) return { href: `https://open.spotify.com/album/${album}`, label: 'Open in Spotify' }
+  const artist = (spotifyArtists as Record<string, string>)[a.artistKey]
+  if (artist) return { href: `https://open.spotify.com/artist/${artist}`, label: 'Open artist in Spotify' }
+  return { href: `https://open.spotify.com/search/${encodeURIComponent(`${a.artist} ${a.album}`)}`, label: 'Search in Spotify' }
 }
 
 type View = 'albums' | 'artists'
@@ -143,7 +148,7 @@ export default function Shelf() {
                 {open.label && <li>{open.label}</li>}
               </ul>
               <p className={`fmt ${isHiRes(open) ? 'hi' : ''}`}>{fmtFormat(open)}</p>
-              <a className="gel spotify" href={spotifyUrl(open)} target="_blank" rel="noopener noreferrer">Open in Spotify <span aria-hidden>↗</span></a>
+              {(() => { const l = spotifyLink(open); return <a className="gel spotify" href={l.href} target="_blank" rel="noopener noreferrer">{l.label} <span aria-hidden>↗</span></a> })()}
               {others.length > 0 && (
                 <div className="more">
                   {others.slice(0, 6).map(o => (
