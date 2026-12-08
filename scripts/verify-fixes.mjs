@@ -1,0 +1,13 @@
+import puppeteer from 'puppeteer-core'
+const b = await puppeteer.launch({ executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', headless: 'new' })
+const p = await b.newPage(); await p.setViewport({ width: 390, height: 844, isMobile: true, hasTouch: true })
+await p.goto('http://localhost:4173/', { waitUntil: 'networkidle0' })
+await p.evaluate(() => document.getElementById('shelf').scrollIntoView())
+await p.click('.more-row .gel'); await new Promise(r => setTimeout(r, 200))
+console.log('focus after show more -> tile index', await p.evaluate(() => [...document.querySelectorAll('#shelf .grid .tile')].indexOf(document.activeElement)), 'of', await p.evaluate(() => document.querySelectorAll('#shelf .grid .tile').length))
+await p.click('.tile'); await new Promise(r => setTimeout(r, 300))
+console.log('focus in dialog:', await p.evaluate(() => document.activeElement?.tagName + ' ' + document.activeElement?.textContent?.slice(0, 20)))
+const t = await p.evaluate(() => ['.seg button', '.filters select', '.filters input', '.x'].map(s => { const e = document.querySelector(s); const r = e.getBoundingClientRect(); return s + ' ' + Math.round(r.width) + 'x' + Math.round(r.height) }))
+console.log(t.join(' | '))
+console.log('rail hit area (a + ::after 18px each side): height', await p.evaluate(() => Math.round(document.querySelector('.rail a').getBoundingClientRect().height + 36)))
+await b.close()

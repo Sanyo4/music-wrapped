@@ -164,8 +164,9 @@ function Age() {
 
 function Genres() {
   const [ref, seen] = useSeen<HTMLDivElement>(0.3)
-  const W = 640, H = 400
-  const bubbles = useMemo(() => packBubbles(W, H), [])
+  const narrow = typeof window !== 'undefined' && window.matchMedia('(max-width: 560px)').matches
+  const W = narrow ? 340 : 640, H = narrow ? 400 : 400
+  const bubbles = useMemo(() => packBubbles(W, H, narrow ? 14 : 10), [W, H, narrow])
   const shown = new Set(bubbles.map(b => b.genre))
   const rest = stats.genres.filter(g => !shown.has(g.genre))
   return (
@@ -189,7 +190,7 @@ function Genres() {
             <g key={b.genre} className="gb" style={{ ['--i' as string]: i }}>
               <circle cx={b.x} cy={b.y} r={b.r} fill={i % 2 ? 'url(#gg)' : 'url(#gb)'} stroke="#fff" strokeWidth="2" />
               <text x={b.x} y={b.y - 2} textAnchor="middle" className="gb-t">
-                <tspan x={b.x} fontSize={Math.min(22, (b.r * 1.7) / Math.max(6, b.genre.length * 0.62))}>{b.genre}</tspan>
+                <tspan x={b.x} fontSize={Math.max(11, Math.min(22, (b.r * 1.7) / Math.max(6, b.genre.length * 0.62)))}>{b.genre}</tspan>
                 <tspan x={b.x} dy={b.r > 60 ? 24 : 17} className="gb-n" fontSize={b.r > 60 ? 20 : 14}>{b.n}</tspan>
               </text>
             </g>
@@ -285,8 +286,15 @@ const BUBBLES = Array.from({ length: 16 }, (_, i) => ({
 }))
 
 export default function App() {
+  useEffect(() => {
+    const go = () => { const id = location.hash.slice(1); if (id) document.getElementById(id)?.scrollIntoView() }
+    go()
+    window.addEventListener('hashchange', go)
+    return () => window.removeEventListener('hashchange', go)
+  }, [])
   return (
     <>
+      <a className="skip" href="#shelf">Skip to the shelf</a>
       <div className="sky" aria-hidden>
         <div className="flare" />
         {BUBBLES.map((b, i) => (

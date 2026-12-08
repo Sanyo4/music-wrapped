@@ -1,6 +1,6 @@
 import { albums, artists, worldMap, decadeOf, isHiRes, type Album } from './data'
 
-const THIS_YEAR = 2026
+const THIS_YEAR = new Date().getFullYear()
 const count = <T,>(xs: T[], f: (x: T) => string | number | null | undefined) => {
   const m = new Map<string | number, number>()
   for (const x of xs) {
@@ -71,7 +71,7 @@ export const stats = {
   rates: rateCounts.map(([r, n]) => ({ rate: +r, n })),
   topArtist: { name: albums.find(a => a.artistKey === topArtistKey[0])!.artist, albums: topArtistKey[1] },
   longestAlbum, longestTrack, mostTracks, shortest,
-  topLabel: labels[0] ? { name: String(labels[0][0]), n: labels[0][1] } : null,
+  topLabel: labels[0] && (!labels[1] || labels[1][1] < labels[0][1]) ? { name: String(labels[0][0]), n: labels[0][1] } : null,
   bestYear: { year: +bestYear[0], n: bestYear[1] },
   countries: countryCounts,
   located: located.length,
@@ -80,13 +80,13 @@ export const stats = {
 
 export type Bubble = { genre: string; n: number; x: number; y: number; r: number }
 /** Greedy circle packing on a fixed canvas, largest first. */
-export function packBubbles(w: number, h: number): Bubble[] {
+export function packBubbles(w: number, h: number, minCount: number): Bubble[] {
   const max = stats.genres[0].n
-  const top = stats.genres.filter(g => g.n >= 10)
+  const top = stats.genres.filter(g => g.n >= minCount)
   for (let scale = 1; scale > 0.4; scale -= 0.06) {
     const placed: Bubble[] = []
     for (const g of top) {
-      const r = (30 + Math.sqrt(g.n / max) * 62) * scale
+      const r = (30 + Math.sqrt(g.n / max) * 62) * scale * Math.min(1, w / 560)
       let angle = 0, rad = 0, spot: Bubble | null = null
       while (!spot && rad < 500) {
         const x = w / 2 + Math.cos(angle) * rad * 1.45

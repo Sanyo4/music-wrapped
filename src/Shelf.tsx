@@ -8,6 +8,7 @@ const PAGE = 60
 const genres = [...new Set(albums.flatMap(a => a.genres))].sort()
 const decades = [...new Set(albums.map(a => decadeOf(a.year)))].sort((a, b) => b - a)
 const countries = Object.entries(worldMap.countries).sort((a, b) => a[1].name.localeCompare(b[1].name))
+const norm = (t: string) => t.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[\u2018\u2019]/g, "'").toLowerCase()
 const fmtFormat = (a: Album) => `${a.format.toUpperCase()} ${a.bits ?? 16}-bit ${fmtRate(a.rate)}`
 
 export default function Shelf() {
@@ -20,11 +21,19 @@ export default function Shelf() {
   const [artistKey, setArtistKey] = useState('')
   const [open, setOpen] = useState<Album | null>(null)
   const dlg = useRef<HTMLDialogElement>(null)
+  const heading = useRef<HTMLHeadingElement>(null)
+  const [focusAt, setFocusAt] = useState<number | null>(null)
+  useEffect(() => {
+    if (focusAt === null) return
+    document.querySelectorAll<HTMLElement>('#shelf .grid .tile')[focusAt]?.focus()
+    setFocusAt(null)
+  }, [focusAt, shown])
+  useEffect(() => { if (open) heading.current?.focus() }, [open?.id])
 
   const matches = useMemo(() => {
-    const n = q.trim().toLowerCase()
+    const n = norm(q.trim())
     return albums.filter(a =>
-      (!n || a.album.toLowerCase().includes(n) || a.artist.toLowerCase().includes(n)) &&
+      (!n || norm(a.album).includes(n) || norm(a.artist).includes(n)) &&
       (!genre || a.genres.includes(genre)) &&
       (!decade || decadeOf(a.year) === +decade) &&
       (!country || a.country === country) &&
@@ -97,7 +106,7 @@ export default function Shelf() {
           <ul className="grid">
             {artistRows.slice(0, shown).map(r => (
               <li key={r.key}>
-                <button className="tile" onClick={() => { setArtistKey(r.key); setView('albums') }} aria-label={`${r.name}, ${r.albums.length} albums`}>
+                <button className="tile" onClick={() => { setArtistKey(r.key); setView('albums') }} aria-label={`${r.name}, ${r.albums.length} ${r.albums.length === 1 ? 'album' : 'albums'}`}>
                   <span className="art stack">
                     {r.albums.slice(0, 3).map((a, i) => <Cover key={a.id} id={a.art} className={`s${i}`} />)}
                     <i className="n">{r.albums.length}</i>
@@ -109,7 +118,7 @@ export default function Shelf() {
           </ul>
         )}
         {(view === 'albums' ? matches.length : artistRows.length) > shown && (
-          <div className="more-row"><button className="gel" onClick={() => setShown(n => n + PAGE)}>Show {Math.min(PAGE, (view === 'albums' ? matches.length : artistRows.length) - shown)} more</button></div>
+          <div className="more-row"><button className="gel" onClick={() => { const from = shown; setShown(n => n + PAGE); setFocusAt(from) }}>Show {Math.min(PAGE, (view === 'albums' ? matches.length : artistRows.length) - shown)} more</button></div>
         )}
       </div>
 
@@ -119,7 +128,7 @@ export default function Shelf() {
             <button className="x" onClick={() => setOpen(null)} aria-label="Close">✕</button>
             <Cover id={open.art} className="hero-cover" size={300} alt={`${open.album} cover`} />
             <div className="sheet-body">
-              <h3>{open.album}</h3>
+              <h3 ref={heading} tabIndex={-1}>{open.album}</h3>
               <button className="link big-link" onClick={() => { setArtistKey(open.artistKey); setView('albums'); setOpen(null) }}>{open.artist}</button>
               <p className="meta">{open.year} · {open.tracks} {open.tracks === 1 ? 'track' : 'tracks'} · {fmtDur(open.duration)}</p>
               <ul className="chips">
