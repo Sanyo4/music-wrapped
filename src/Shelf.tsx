@@ -16,7 +16,6 @@ export default function Shelf() {
   const [genre, setGenre] = useState('')
   const [decade, setDecade] = useState('')
   const [country, setCountry] = useState('')
-  const [quality, setQuality] = useState('')
   const [shown, setShown] = useState(PAGE)
   const [artistKey, setArtistKey] = useState('')
   const [open, setOpen] = useState<Album | null>(null)
@@ -29,9 +28,8 @@ export default function Shelf() {
       (!genre || a.genres.includes(genre)) &&
       (!decade || decadeOf(a.year) === +decade) &&
       (!country || a.country === country) &&
-      (!quality || (quality === 'hi' ? isHiRes(a) : !isHiRes(a))) &&
       (!artistKey || a.artistKey === artistKey))
-  }, [q, genre, decade, country, quality, artistKey])
+  }, [q, genre, decade, country, artistKey])
 
   const artistRows = useMemo(() => {
     const m = new Map<string, Album[]>()
@@ -39,7 +37,7 @@ export default function Shelf() {
     return [...m.entries()].map(([k, als]) => ({ key: k, name: als[0].artist, country: als[0].country, albums: als }))
   }, [matches])
 
-  useEffect(() => { setShown(PAGE) }, [q, genre, decade, country, quality, artistKey, view])
+  useEffect(() => { setShown(PAGE) }, [q, genre, decade, country, artistKey, view])
 
   useEffect(() => {
     const d = dlg.current
@@ -48,8 +46,8 @@ export default function Shelf() {
     if (!open && d.open) d.close()
   }, [open])
 
-  const active = !!(q || genre || decade || country || quality || artistKey)
-  const clear = () => { setQ(''); setGenre(''); setDecade(''); setCountry(''); setQuality(''); setArtistKey('') }
+  const active = !!(q || genre || decade || country || artistKey)
+  const clear = () => { setQ(''); setGenre(''); setDecade(''); setCountry(''); setArtistKey('') }
   const artistName = artistKey ? artists.find(a => a.key === artistKey)?.name : ''
   const others = open ? albums.filter(a => a.artistKey === open.artistKey && a.id !== open.id) : []
 
@@ -74,14 +72,12 @@ export default function Shelf() {
           <select aria-label="Country" value={country} onChange={e => setCountry(e.target.value)}>
             <option value="">Country</option>{countries.map(([c, v]) => <option key={c} value={c}>{v.name}</option>)}
           </select>
-          <select aria-label="Quality" value={quality} onChange={e => setQuality(e.target.value)}>
-            <option value="">Quality</option><option value="hi">Hi-res</option><option value="cd">CD quality</option>
-          </select>
         </div>
         <div className="result-line" aria-live="polite">
           <span><b>{view === 'albums' ? matches.length : artistRows.length}</b> of {view === 'albums' ? albums.length : artists.length}</span>
           {artistKey && <button className="tag" onClick={() => setArtistKey('')}>{artistName} ✕</button>}
           {active && <button className="link" onClick={clear}>Clear</button>}
+          {view === 'albums' && <span className="legend"><i className="hr" aria-hidden /> Hi-res</span>}
         </div>
 
         {matches.length === 0 ? (

@@ -46,7 +46,7 @@ function Hero() {
     <Card id="start" label="Music Wrapped" className="hero">
       <div className="panel hero-panel">
         <h1>Music <span>Wrapped</span></h1>
-        <p className="lede">A home music library, kept lossless.</p>
+        <p className="lede">A tour of a home music library.</p>
         <a className="gel" href="#numbers">
           Start
           <svg className={moved ? '' : 'bob'} width="18" height="18" viewBox="0 0 18 18" aria-hidden><path d="M4 7l5 5 5-5" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
@@ -85,7 +85,6 @@ function Numbers() {
             </div>
           ))}
         </div>
-        <p className="foot">That is {stats.days} days of music without a break.</p>
       </div>
     </Card>
   )
@@ -124,9 +123,9 @@ function WorldMap() {
           </svg>
         </div>
         <ul className="chips">
-          {top.map(c => <li key={c.code}><span aria-hidden>{flag(c.code)}</span> {c.name} <b>{c.n}</b></li>)}
+          {top.map(c => <li key={c.code}><span aria-hidden>{flag(c.code)}</span> {c.name}</li>)}
         </ul>
-        <p className="foot">{stats.located} of {stats.artists} artists placed, from MusicBrainz.</p>
+        <p className="foot">{stats.located} artists placed, from MusicBrainz.</p>
       </div>
     </Card>
   )
@@ -218,11 +217,10 @@ function Sound() {
         <div className="bars rates" role="img" aria-label={`Albums by sample rate: ${stats.rates.map(r => `${fmtRate(r.rate)} ${r.n}`).join(', ')}`}>
           {stats.rates.map((r, i) => (
             <div key={r.rate} className="bar" style={{ ['--h' as string]: `${Math.max(6, (r.n / max) * 100)}%`, ['--i' as string]: i }}>
-              <em>{r.n}</em><i /><span>{r.rate / 1000}</span>
+              <em>{r.n}</em><i /><span>{r.rate / 1000}k</span>
             </div>
           ))}
         </div>
-        <p className="foot">{stats.bit24} albums are 24-bit. Bars show sample rate in kHz.</p>
       </div>
     </Card>
   )
