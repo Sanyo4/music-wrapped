@@ -3,3 +3,4 @@ dist
 .venv
 /data/
 *.log
+scripts/measure.mjs

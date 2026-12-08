@@ -18,4 +18,4 @@ npm run dev
 npm run build
 ```
 
-`scripts/shoot.mjs`, `scripts/interact.mjs` and `scripts/measure.mjs` drive a built copy with the system Chrome for screenshots, a click-through and layout numbers.
+`scripts/shoot.mjs` and `scripts/interact.mjs` drive a built copy with the system Chrome for screenshots and a click-through.
